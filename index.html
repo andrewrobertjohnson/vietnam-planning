@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f9f7f0" />
+    <title>Vietnam 2027 | Trip itinerary</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="itinerary.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#route">Skip to itinerary</a>
+    <header class="mast">
+      <div class="wrap mast-inner">
+        <a class="brand" href="#top" aria-label="Vietnam 2027, back to top"
+          ><svg viewBox="0 0 36 36" aria-hidden="true">
+            <circle cx="18" cy="18" r="15" />
+            <path
+              d="M3 18h30M18 3c-10 7-10 23 0 30M18 3c10 7 10 23 0 30M7 9c7 5 15 5 22 0M7 27c7-5 15-5 22 0"
+            /></svg
+          >Vietnam 2027</a
+        >
+        <nav aria-label="Main navigation">
+          <a href="#route">Itinerary</a><a href="#budget">Cost sheet</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section class="cover" aria-labelledby="title">
+        <img
+          class="cover-photo"
+          src="images/lanha.jpg"
+          alt="Limestone islands scattered across the green water of Lan Ha Bay"
+          fetchpriority="high"
+        />
+        <div class="wrap cover-inner">
+          <div class="issue mono">
+            <span></span> Travel journal &nbsp;/&nbsp; No. 01
+          </div>
+          <h1 id="title">Vietnam<span>.</span></h1>
+          <p class="dek">From the Old Quarter to the cave floor.</p>
+          <div class="cover-foot">
+            <span class="mono">April / May 2027</span
+            ><span class="photo-pin"
+              ><i aria-hidden="true"></i> Lan Ha Bay, Cát Bà</span
+            >
+          </div>
+        </div>
+      </section>
+      <div class="figures">
+        <div class="wrap figures-inner">
+          <div>
+            <span class="eyebrow">Estimated cost / person</span
+            ><strong id="total"></strong>
+          </div>
+          <div>
+            <span class="eyebrow">Time away</span
+            ><strong><span id="nights"></span> <small>nights</small></strong>
+          </div>
+          <div>
+            <span class="eyebrow">Travel party</span
+            ><strong>4 <small>people</small></strong>
+          </div>
+        </div>
+      </div>
+      <noscript
+        ><p class="wrap">
+          Enable JavaScript to view the itemised itinerary. The plan totals 17
+          nights and £1,082.25 per person.
+        </p></noscript
+      >
+      <div class="wrap journey" id="route">
+        <aside>
+          <div class="rail">
+            <div class="eyebrow rail-title">Route index</div>
+            <nav id="index" aria-label="Itinerary stops"></nav>
+            <a class="rail-cost" href="#budget"
+              >View cost sheet <span aria-hidden="true">↓</span></a
+            >
+          </div>
+        </aside>
+        <div class="chapters">
+          <div class="eyebrow kicker">01 &nbsp;/&nbsp; The itinerary</div>
+          <h2 class="section-title">On the road.</h2>
+          <p class="intro">
+            Start in Hanoi, head out to the islands, then follow the rice
+            terraces and limestone caves south. After Hội An, take the night
+            train back to where it all began.
+          </p>
+          <div class="flight">
+            <span class="flight-icon" aria-hidden="true">✈</span>
+            <div>
+              <span class="eyebrow">Getting there</span>
+              <h3>Air China to Hanoi</h3>
+              <p>3½-hour layover in Beijing. Baggage included.</p>
+            </div>
+            <div class="price">
+              <b id="flight-price"></b><small>per person</small>
+            </div>
+          </div>
+          <div id="stops"></div>
+          <section id="budget" aria-labelledby="budget-title">
+            <div class="eyebrow kicker">02 &nbsp;/&nbsp; The budget</div>
+            <h2 class="section-title" id="budget-title">Cost sheet.</h2>
+            <p class="intro">
+              One traveller's share, in pounds. Each stay, tour and train fare
+              is split four ways. The flight is already priced per person.
+            </p>
+            <table>
+              <caption class="sr">
+                Planned costs per person, by stop
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Trip item</th>
+                  <th scope="col">Nights</th>
+                  <th scope="col">Per person</th>
+                </tr>
+              </thead>
+              <tbody id="ledger"></tbody>
+              <tfoot>
+                <tr>
+                  <th scope="row">Estimated total</th>
+                  <td id="ledger-nights"></td>
+                  <td id="ledger-total"></td>
+                </tr>
+              </tfoot>
+            </table>
+            <p class="note">
+              Estimates from the trip plan, not live rates. Meals, transfers and
+              other spending are excluded unless part of a listed fare. The bay
+              and cave overnights count within their three-night stops. Night
+              numbers follow the written plan rather than the sample booking
+              dates.
+            </p>
+          </section>
+          <details>
+            <summary>Photo credits &amp; planning document</summary>
+            <div class="sources">
+              <p>
+                <a href="Vietnam%20Trip%20Itinerary.rtf" download
+                  >Download the original itinerary (.rtf)</a
+                >
+              </p>
+              <p>
+                Bay and rice terrace landscapes:
+                <a href="https://localvietnam.com/blog/lan-ha-bay/"
+                  >Local Vietnam</a
+                >. Hanoi, Phong Nha and Huế:
+                <a href="https://vietnam.travel/">Vietnam Tourism</a>. Hội An:
+                <a href="https://www.yourvietnamtravel.com/hoi-an-ancient-town"
+                  >Your Vietnam Travel</a
+                >.
+              </p>
+              <p>
+                Stay and tour photos come from the listings linked in each stop.
+                Dung Boutique Inn photo:
+                <a
+                  href="https://quangthangcatba.com/dung-boutique-inn-cat-ba-island"
+                  >Quang Thắng Cát Bà</a
+                >. Memory Homestay photo:
+                <a href="https://memoryhomestayphongnha.vn-hotel.com/en/"
+                  >Memory Homestay gallery</a
+                >.
+              </p>
+              <p>
+                <a
+                  href="https://commons.wikimedia.org/wiki/File:VietnamRailway.jpg"
+                  >Railway near Hội An</a
+                >
+                by Gilad Rom,
+                <a href="https://creativecommons.org/licenses/by/2.0/"
+                  >CC BY 2.0</a
+                >.
+                <a href="https://commons.wikimedia.org/wiki/File:Thap_Rua.jpg"
+                  >Turtle Tower</a
+                >
+                by Cyril Doussin,
+                <a href="https://creativecommons.org/licenses/by-sa/2.0/"
+                  >CC BY-SA 2.0</a
+                >. Photos resized and cropped for display.
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </main>
+    <footer class="wrap">
+      <span class="eyebrow">Vietnam 2027</span><a href="#top">Back to top ↑</a>
+    </footer>
+  </body>
+</html>
