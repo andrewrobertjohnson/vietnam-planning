@@ -4,189 +4,318 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f9f7f0" />
-    <title>Vietnam 2027 | Trip itinerary</title>
+    <title>Vietnam or Java | 2 to 17 April 2027</title>
     <link rel="stylesheet" href="style.css" />
     <script defer src="itinerary.js"></script>
   </head>
   <body id="top">
-    <a class="skip" href="#route">Skip to itinerary</a>
+    <a class="skip" href="#vietnam-tab">Skip to trip selection</a>
     <header class="mast">
       <div class="wrap mast-inner">
-        <a class="brand" href="#top" aria-label="Vietnam 2027, back to top"
+        <a class="brand" href="#top" aria-label="Travel journal, back to top"
           ><svg viewBox="0 0 36 36" aria-hidden="true">
             <circle cx="18" cy="18" r="15" />
             <path
               d="M3 18h30M18 3c-10 7-10 23 0 30M18 3c10 7 10 23 0 30M7 9c7 5 15 5 22 0M7 27c7-5 15-5 22 0"
             /></svg
-          >Vietnam 2027</a
+          >Travel journal</a
         >
-        <nav aria-label="Main navigation">
+        <nav id="main-nav" aria-label="Main navigation" hidden>
           <a href="#route">Itinerary</a><a href="#budget">Cost sheet</a>
         </nav>
       </div>
     </header>
     <main>
-      <section class="cover" aria-labelledby="title">
-        <img
-          class="cover-photo"
-          src="images/lanha.jpg"
-          alt="Limestone islands scattered across the green water of Lan Ha Bay"
-          fetchpriority="high"
-        />
-        <div class="wrap cover-inner">
-          <div class="issue mono">
-            <span></span> Travel journal &nbsp;/&nbsp; No. 01
-          </div>
-          <h1 id="title">Vietnam<span>.</span></h1>
-          <p class="dek">From the Old Quarter to the cave floor.</p>
-          <div class="cover-foot">
-            <span class="mono">April / May 2027</span
-            ><span class="photo-pin"
-              ><i aria-hidden="true"></i> Lan Ha Bay, Cát Bà</span
-            >
-          </div>
+      <section class="wrap chooser" aria-labelledby="title">
+        <div class="eyebrow kicker">
+          2nd April to 17th April 2027 · 15 nights
+        </div>
+        <h1 id="title">Choose your trip<span>.</span></h1>
+        <p id="instructions">
+          Click Vietnam or Java to see the itinerary. Prices are estimates per
+          person.
+        </p>
+        <div
+          class="tabs"
+          role="tablist"
+          aria-labelledby="title"
+          aria-describedby="instructions"
+        >
+          <button
+            type="button"
+            role="tab"
+            id="vietnam-tab"
+            aria-selected="false"
+            aria-controls="plan"
+          >
+            <img src="images/lanha.jpg" alt="Lan Ha Bay, Vietnam" />
+            <span class="destination">Vietnam</span>
+            <span class="fare"></span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="java-tab"
+            aria-selected="false"
+            aria-controls="plan"
+            tabindex="-1"
+          >
+            <img src="images/bromo.jpg" alt="Mount Bromo, Java" />
+            <span class="destination">Java</span>
+            <span class="fare"></span>
+          </button>
         </div>
       </section>
-      <div class="figures">
-        <div class="wrap figures-inner">
-          <div>
-            <span class="eyebrow">Estimated cost / person</span
-            ><strong id="total"></strong>
+      <noscript
+        ><p class="wrap">
+          Enable JavaScript to choose a trip and view the itinerary.
+        </p></noscript
+      >
+      <div id="plan" role="tabpanel" tabindex="0" hidden>
+        <div class="figures">
+          <div class="wrap figures-inner">
+            <div>
+              <span class="eyebrow">Base / person</span>
+              <strong id="total"></strong>
+            </div>
+            <div>
+              <span class="eyebrow">With excursions / person</span>
+              <strong id="with-extras"></strong>
+            </div>
+            <div>
+              <span class="eyebrow">Time away</span
+              ><strong><span id="nights"></span> <small>nights</small></strong>
+            </div>
+            <div>
+              <span class="eyebrow">Travel party</span
+              ><strong><span id="party"></span> <small>people</small></strong>
+            </div>
           </div>
-          <div>
-            <span class="eyebrow">Time away</span
-            ><strong><span id="nights"></span> <small>nights</small></strong>
-          </div>
-          <div>
-            <span class="eyebrow">Travel party</span
-            ><strong>4 <small>people</small></strong>
+        </div>
+        <div class="wrap journey" id="route">
+          <aside>
+            <div class="rail">
+              <div class="eyebrow rail-title">Route index</div>
+              <nav id="index" aria-label="Itinerary stops"></nav>
+              <a class="rail-cost" href="#budget"
+                >View cost sheet <span aria-hidden="true">↓</span></a
+              >
+            </div>
+          </aside>
+          <div class="chapters">
+            <div class="eyebrow kicker">01 &nbsp;/&nbsp; The itinerary</div>
+            <h2 class="section-title" id="route-title"></h2>
+            <p class="intro" id="route-intro"></p>
+            <p class="timing" id="timing"></p>
+            <div class="flight">
+              <span class="flight-icon" aria-hidden="true">✈</span>
+              <div>
+                <span class="eyebrow">Getting there</span>
+                <h3 id="flight-route"></h3>
+                <p>Stopover in Doha, Qatar. Flight times to confirm.</p>
+              </div>
+              <div class="price">
+                <b id="flight-price"></b><small>per person</small>
+              </div>
+            </div>
+            <div id="stops"></div>
+            <section id="budget" aria-labelledby="budget-title">
+              <div class="eyebrow kicker">02 &nbsp;/&nbsp; The budget</div>
+              <h2 class="section-title" id="budget-title">Cost sheet.</h2>
+              <p class="intro" id="budget-intro"></p>
+              <table>
+                <caption class="sr">
+                  Planned costs per person, by stop
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Trip item</th>
+                    <th scope="col">Nights</th>
+                    <th scope="col">Per person</th>
+                  </tr>
+                </thead>
+                <tbody id="ledger"></tbody>
+                <tbody>
+                  <tr class="base-row">
+                    <th scope="row">Base price</th>
+                    <td id="ledger-nights"></td>
+                    <td id="ledger-total"></td>
+                  </tr>
+                  <tr>
+                    <th colspan="3" class="eyebrow extras-label">
+                      Optional excursions
+                    </th>
+                  </tr>
+                </tbody>
+                <tbody id="optional-ledger"></tbody>
+                <tfoot>
+                  <tr>
+                    <th scope="row" colspan="2">
+                      Including planned excursions
+                    </th>
+                    <td id="ledger-with-extras"></td>
+                  </tr>
+                </tfoot>
+              </table>
+              <p class="note" id="budget-note"></p>
+            </section>
           </div>
         </div>
       </div>
-      <noscript
-        ><p class="wrap">
-          Enable JavaScript to view the itemised itinerary. The plan totals 17
-          nights and £1,082.25 per person.
-        </p></noscript
-      >
-      <div class="wrap journey" id="route">
-        <aside>
-          <div class="rail">
-            <div class="eyebrow rail-title">Route index</div>
-            <nav id="index" aria-label="Itinerary stops"></nav>
-            <a class="rail-cost" href="#budget"
-              >View cost sheet <span aria-hidden="true">↓</span></a
-            >
-          </div>
-        </aside>
-        <div class="chapters">
-          <div class="eyebrow kicker">01 &nbsp;/&nbsp; The itinerary</div>
-          <h2 class="section-title">On the road.</h2>
-          <p class="intro">
-            Start in Hanoi, head out to the islands, then follow the rice
-            terraces and limestone caves south. After Hội An, take the night
-            train back to where it all began.
-          </p>
-          <div class="flight">
-            <span class="flight-icon" aria-hidden="true">✈</span>
-            <div>
-              <span class="eyebrow">Getting there</span>
-              <h3>Air China to Hanoi</h3>
-              <p>3½-hour layover in Beijing. Baggage included.</p>
-            </div>
-            <div class="price">
-              <b id="flight-price"></b><small>per person</small>
-            </div>
-          </div>
-          <div id="stops"></div>
-          <section id="budget" aria-labelledby="budget-title">
-            <div class="eyebrow kicker">02 &nbsp;/&nbsp; The budget</div>
-            <h2 class="section-title" id="budget-title">Cost sheet.</h2>
-            <p class="intro">
-              One traveller's share, in pounds. Each stay, tour and train fare
-              is split four ways. The flight is already priced per person.
+      <div class="wrap">
+        <details>
+          <summary>Photo credits &amp; planning document</summary>
+          <div class="sources">
+            <p>
+              <a href="Vietnam%20Trip%20Itinerary.rtf" download
+                >Download the original Vietnam itinerary (.rtf, old dates and
+                fare)</a
+              >
             </p>
-            <table>
-              <caption class="sr">
-                Planned costs per person, by stop
-              </caption>
-              <thead>
-                <tr>
-                  <th scope="col">Trip item</th>
-                  <th scope="col">Nights</th>
-                  <th scope="col">Per person</th>
-                </tr>
-              </thead>
-              <tbody id="ledger"></tbody>
-              <tfoot>
-                <tr>
-                  <th scope="row">Estimated total</th>
-                  <td id="ledger-nights"></td>
-                  <td id="ledger-total"></td>
-                </tr>
-              </tfoot>
-            </table>
-            <p class="note">
-              Estimates from the trip plan, not live rates. Meals, transfers and
-              other spending are excluded unless part of a listed fare. The bay
-              and cave overnights count within their three-night stops. Night
-              numbers follow the written plan rather than the sample booking
-              dates.
+            <p>
+              Bay and rice terrace landscapes:
+              <a href="https://localvietnam.com/blog/lan-ha-bay/"
+                >Local Vietnam</a
+              >. Hoàn Kiếm Lake:
+              <a href="https://vietnam.travel/">Vietnam Tourism</a>. Exchange
+              rates for Java excursions:
+              <a href="https://www.exchangerate-api.com/">ExchangeRate-API</a>.
             </p>
-          </section>
-          <details>
-            <summary>Photo credits &amp; planning document</summary>
-            <div class="sources">
-              <p>
-                <a href="Vietnam%20Trip%20Itinerary.rtf" download
-                  >Download the original itinerary (.rtf)</a
-                >
-              </p>
-              <p>
-                Bay and rice terrace landscapes:
-                <a href="https://localvietnam.com/blog/lan-ha-bay/"
-                  >Local Vietnam</a
-                >. Hanoi, Phong Nha and Huế:
-                <a href="https://vietnam.travel/">Vietnam Tourism</a>. Hội An:
-                <a href="https://www.yourvietnamtravel.com/hoi-an-ancient-town"
-                  >Your Vietnam Travel</a
-                >.
-              </p>
-              <p>
-                Stay and tour photos come from the listings linked in each stop.
-                Dung Boutique Inn photo:
-                <a
-                  href="https://quangthangcatba.com/dung-boutique-inn-cat-ba-island"
-                  >Quang Thắng Cát Bà</a
-                >. Memory Homestay photo:
-                <a href="https://memoryhomestayphongnha.vn-hotel.com/en/"
-                  >Memory Homestay gallery</a
-                >.
-              </p>
-              <p>
-                <a
-                  href="https://commons.wikimedia.org/wiki/File:VietnamRailway.jpg"
-                  >Railway near Hội An</a
-                >
-                by Gilad Rom,
-                <a href="https://creativecommons.org/licenses/by/2.0/"
-                  >CC BY 2.0</a
-                >.
-                <a href="https://commons.wikimedia.org/wiki/File:Thap_Rua.jpg"
-                  >Turtle Tower</a
-                >
-                by Cyril Doussin,
-                <a href="https://creativecommons.org/licenses/by-sa/2.0/"
-                  >CC BY-SA 2.0</a
-                >. Photos resized and cropped for display.
-              </p>
-            </div>
-          </details>
-        </div>
+            <p>
+              Vietnam photos from Wikimedia Commons, resized and cropped for
+              display:
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Lan_Ha_Bay-Cat_Ba_Vietnam-Andres_Larin.jpg"
+                >Lan Ha Bay</a
+              >
+              by Saaremees,
+              <a href="https://creativecommons.org/licenses/by-sa/4.0/"
+                >CC BY-SA 4.0</a
+              >.
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Phong_Nha_cave_entrance.jpg"
+                >Phong Nha Cave</a
+              >
+              by [Tycho],
+              <a href="https://creativecommons.org/licenses/by-sa/3.0/"
+                >CC BY-SA 3.0</a
+              >.
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Lanterns_in_Hoi_An,_Vietnam_(25708206924).jpg"
+                >Hội An lanterns</a
+              >
+              by katiebordner,
+              <a href="https://creativecommons.org/licenses/by/2.0/"
+                >CC BY 2.0</a
+              >.
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Hu%E1%BA%BF_%282024%29_-_Meridian_Gate_-_Ng%E1%BB%8D_M%C3%B4n_%28Ho%C3%A0ng_th%C3%A0nh_Hu%E1%BA%BF%29_-_img_02.jpg"
+                >Meridian Gate</a
+              >
+              by Chainwit.,
+              <a href="https://creativecommons.org/licenses/by/4.0/"
+                >CC BY 4.0</a
+              >.
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Hanoi_Train_Street_(20231225b)_(53489076293).jpg"
+                >Hanoi Train Street</a
+              >
+              by Takeshi Aida,
+              <a href="https://creativecommons.org/licenses/by-sa/2.0/"
+                >CC BY-SA 2.0</a
+              >.
+            </p>
+            <p>
+              Stay and tour photos come from the listings linked in each stop.
+              Dung Boutique Inn photo:
+              <a
+                href="https://quangthangcatba.com/dung-boutique-inn-cat-ba-island"
+                >Quang Thắng Cát Bà</a
+              >. Memory Homestay photo:
+              <a href="https://memoryhomestayphongnha.vn-hotel.com/en/"
+                >Memory Homestay gallery</a
+              >.
+            </p>
+            <p>
+              <a
+                href="https://commons.wikimedia.org/wiki/File:VietnamRailway.jpg"
+                >Railway near Hội An</a
+              >
+              by Gilad Rom,
+              <a href="https://creativecommons.org/licenses/by/2.0/"
+                >CC BY 2.0</a
+              >.
+              <a
+                href="https://commons.wikimedia.org/wiki/File:VIETNAM_RAILWAYS_SE8_DANANG_TO_HA_NOI_NIGHT_SLEEPER_TRAIN_VIETNAM_JAN_2012_(7048874399).jpg"
+                >SE8 sleeper train</a
+              >
+              by calflier001,
+              <a href="https://creativecommons.org/licenses/by-sa/2.0/"
+                >CC BY-SA 2.0</a
+              >.
+            </p>
+            <p>
+              Java photos from Wikimedia Commons, resized and cropped for
+              display:
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Jakarta_Skyline_Part_2.jpg"
+                >Jakarta at dusk</a
+              >
+              by Yohanes Budiyanto and
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Borobudur_Sunrise_2012-01-05.jpg"
+                >Borobudur at sunrise</a
+              >
+              by Justine Hong,
+              <a href="https://creativecommons.org/licenses/by/2.0/"
+                >CC BY 2.0</a
+              >.
+              <a
+                href="https://commons.wikimedia.org/wiki/File:The_cauldron_of_Ijen_Mountain,_Indonesia.jpg"
+                >Ijen</a
+              >
+              by Okkisafire,
+              <a href="https://creativecommons.org/licenses/by-sa/3.0/"
+                >CC BY-SA 3.0</a
+              >.
+              <a
+                href="https://commons.wikimedia.org/wiki/File:JakartaSkyline.jpg"
+                >Jakarta at sunset</a
+              >
+              by Georgi Kovachev,
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Pulau_kecil_nan_indah_TN_Karimunjawa.jpg"
+                >Karimunjawa</a
+              >
+              by Budi Wasisto,
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Teluk_Hijau_Beach,_Banyuwangi.jpg"
+                >Green Bay</a
+              >
+              by Jeremyyohanes2 and
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Air_Terjun_Tumpak_Sewu.jpg"
+                >Tumpak Sewu</a
+              >
+              by Lutfi adn,
+              <a href="https://creativecommons.org/licenses/by-sa/4.0/"
+                >CC BY-SA 4.0</a
+              >.
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Bromo-Semeru-Batok-Widodaren.jpg"
+                >Mount Bromo</a
+              >
+              by Riza Nugraha,
+              <a href="https://creativecommons.org/licenses/by/2.0/"
+                >CC BY 2.0</a
+              >.
+            </p>
+          </div>
+        </details>
       </div>
     </main>
     <footer class="wrap">
-      <span class="eyebrow">Vietnam 2027</span><a href="#top">Back to top ↑</a>
+      <span class="eyebrow">April 2027</span><a href="#top">Back to top ↑</a>
     </footer>
   </body>
 </html>
